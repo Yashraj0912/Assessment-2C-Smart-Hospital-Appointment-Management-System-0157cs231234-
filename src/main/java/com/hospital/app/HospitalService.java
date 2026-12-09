@@ -14,10 +14,10 @@ import java.util.function.Predicate;
 public class HospitalService {
 
     private final List<Doctor> doctors = List.of(
-            new Doctor(101, "Dr. Amit", "Cardiologist", 800),
+            new Doctor(101, "Dr.Amit", "Cardiologist", 800),
             new Doctor(102, "Dr. Priya", "Dermatologist", 600),
-            new Doctor(103, "Dr. Rahul", "Neurologist", 1000),
-            new Doctor(104, "Dr. Neha", "Dentist", 500),
+            new Doctor(103, "Dr.Rahul", "Neurologist", 1000),
+            new Doctor(104, "Dr.Neha", "Dentis", 500),
             new Doctor(105, "Dr. Karan", "Orthopedic", 700)
     );
 
@@ -63,7 +63,7 @@ public class HospitalService {
         );
     }
 
-    public void displayDoctorsWithFeeAbove600() {
+    public void displayDoctorsWithFeeMoreThan600() {
         Predicate<Doctor> feeAbove600 = doctor -> doctor.fee() > 600;
 
         doctors.stream()
@@ -90,12 +90,7 @@ public class HospitalService {
         doctors.stream().map(nameToUpperCase).forEach(System.out::println);
     }
 
-    public BookingResult bookAppointment(
-            int patientId,
-            int doctorId,
-            LocalDate date,
-            LocalTime time
-    ) {
+    public BookingResult bookAppointment(int patientId, int doctorId, LocalDate date, LocalTime time) {
         Optional<Patient> patient = Optional.ofNullable(patients.get(patientId));
 
         Optional<Doctor> doctor = doctors.stream()
@@ -127,7 +122,12 @@ public class HospitalService {
             );
         }
 
-        Appointment appointment = new Appointment(nextAppointmentId++, patient.get().name(), doctor.get().name(), date, time, doctor.get().fee(),
+        Appointment appointment = new Appointment(nextAppointmentId++,
+                patient.get().name(),
+                doctor.get().name(),
+                date,
+                time,
+                doctor.get().fee(),
                 "BOOKED"
         );
 

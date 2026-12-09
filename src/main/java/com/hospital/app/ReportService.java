@@ -23,23 +23,13 @@ public class ReportService {
 
         long total = appointments.size();
 
-        long booked = appointments.stream()
-                .filter(a -> a.status().equals("BOOKED"))
-                .count();
+        long booked = appointments.stream().filter(a -> a.status().equals("BOOKED")).count();
 
-        long cancelled = appointments.stream()
-                .filter(a -> a.status().equals("CANCELLED"))
-                .count();
+        long cancelled = appointments.stream().filter(a -> a.status().equals("CANCELLED")).count();
 
-        double revenue = appointments.stream()
-                .filter(a -> a.status().equals("BOOKED"))
-                .mapToDouble(Appointment::fee)
-                .sum();
+        double revenue = appointments.stream().filter(a -> a.status().equals("BOOKED")).mapToDouble(Appointment::fee).sum();
 
-        Map<String, Long> appointmentsByDoctor = appointments.stream()
-                .collect(Collectors.groupingBy(
-                        Appointment::doctorName,
-                        Collectors.counting()
+        Map<String, Long> appointmentsByDoctor = appointments.stream().collect(Collectors.groupingBy(Appointment::doctorName, Collectors.counting()
                 ));
 
         System.out.println("""
